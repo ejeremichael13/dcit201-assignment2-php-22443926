@@ -1,40 +1,26 @@
 <?php
-// Name: Michael Onyekachi Ejere | ID: 22443926 | Question 1
+// Name: Michael Onyekachi Ejere | ID: 22443926 | Question 2
 declare(strict_types=1);
 
-require_once 'StudentRecord.php';
+require_once 'Products.php';
 
-function show(string $label, bool $result): void
-{
-    echo $label . ': ' . ($result ? 'true' : 'false') . PHP_EOL;
+$rice = new FoodItem('Jasmine Rice 5kg', 120, 'FD-001', '2027-06-30');
+$milk = new FoodItem('Fresh Milk 1L', 25, 'FD-002', '2026-11-30');
+$charger = new ElectronicItem('USB-C Charger', 80, 'EL-001', 6);
+$phone = new SmartPhone('Galaxy A15', 2000, 'PH-001', 12, 128);
+
+foreach ([$rice, $milk, $charger, $phone] as $item) {
+    echo $item->getSummary() . PHP_EOL;
 }
 
-$student = new StudentRecord('22443926', '  Ama Mensah  ');
-echo 'Name: ' . $student->getName() . PHP_EOL;
-show('Add DCIT 201', $student->addScore('DCIT 201', 82));
-show('Add DCIT 203', $student->addScore('DCIT 203', 67.5));
-show('Score above 100', $student->addScore('DCIT 205', 120));
-show('Duplicate course', $student->addScore('DCIT 201', 50));
-show('Bad course code', $student->addScore('dcit201', 50));
-echo 'Courses: ' . $student->getCourseCount() . PHP_EOL;
-echo 'DCIT 201 score: ' . $student->getScore('DCIT 201') . PHP_EOL;
-echo 'Average: ' . $student->getAverage() . PHP_EOL;
-echo 'Grade DCIT 201: ' . $student->getGrade('DCIT 201') . PHP_EOL;
-echo 'Grade DCIT 203: ' . $student->getGrade('DCIT 203') . PHP_EOL;
-echo 'Grade DCIT 999: ' . $student->getGrade('DCIT 999') . PHP_EOL;
+$today = date('Y-m-d');
+foreach ([$rice, $milk] as $food) {
+    echo $food->getSku() . ' expired: ' . ($food->isExpired($today) ? 'Yes' : 'No') . PHP_EOL;
+}
 
-try {
-    $student->setName('   ');
-} catch (InvalidArgumentException $e) {
-    echo 'Caught: ' . $e->getMessage() . PHP_EOL;
-}
-try {
-    print_r($student->scores);
-} catch (Error $e) {
-    echo 'Caught: ' . $e->getMessage() . PHP_EOL;
-}
-try {
-    $student->studentId = '11111111';
-} catch (Error $e) {
-    echo 'Caught: ' . $e->getMessage() . PHP_EOL;
-}
+$phone->applyDiscount(10);
+echo 'After 10% discount: ' . $phone->getSummary() . PHP_EOL;
+
+echo 'Phone is a Product: ' . ($phone instanceof Product ? 'Yes' : 'No') . PHP_EOL;
+echo 'Parent of SmartPhone: ' . get_parent_class($phone) . PHP_EOL;
+echo 'Parent of ElectronicItem: ' . get_parent_class(ElectronicItem::class) . PHP_EOL;
